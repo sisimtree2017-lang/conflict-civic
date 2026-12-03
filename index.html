@@ -133,6 +133,9 @@
   .res-hd .who{font-size:13px;color:var(--ink-soft);font-weight:600}
   .res-hd h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}
   .res-hd .tag{font-size:15px;color:var(--ink-soft)}
+  .gapnote{margin-top:12px;font-size:13.5px;background:#F2F6F3;border:1px solid #DDE7E0;
+    color:#3C5547;border-radius:12px;padding:11px 13px;line-height:1.6}
+  .gapnote b{color:#1F3A2B}
   .tied-note{margin-top:14px;font-size:13.5px;background:#FFF8E8;border:1px solid #F3E2AE;color:#8a6d1f;
      padding:11px 14px;border-radius:11px}
 
@@ -336,7 +339,7 @@ const CONTENT = {
    균형: 10개 유형쌍이 각 2회, 모든 유형이 8회(A칸 4 · B칸 4) 등장. */
 const Q = [
   {s:'모임 장소를 정하는데 의견이 갈릴 때', a:{t:'나는 여기가 좋다고 먼저 분명히 말한다.',m:'comp'}, b:{t:'한 사람씩 어디가 좋은지 다 들어보고 정한다.',m:'collab'}},
-  {s:'옆집에서 밤마다 소리가 날 때', a:{t:'서로 조금씩 조심하자고 얘기한다.',m:'compr'}, b:{t:'참고 지낸다.',m:'avoid'}},
+  {s:'옆집에서 밤마다 소리가 날 때', a:{t:'서로 조금씩 조심하자고 얘기한다.',m:'compr'}, b:{t:'크게 문제될 정도는 아니라 그냥 지낸다.',m:'avoid'}},
   {s:'운전 중에 어느 길로 갈지 갈릴 때', a:{t:'상대가 말한 길로 간다.',m:'accom'}, b:{t:'내가 아는 길이 빠르다고 끝까지 말한다.',m:'comp'}},
   {s:'일정이 빡빡해서 한 곳은 빼야 할 때', a:{t:'각자 왜 거기 가고 싶은지 듣고 다시 짠다.',m:'collab'}, b:{t:'하나씩 포기하고 바로 정한다.',m:'compr'}},
   {s:'부담스러운 부탁을 받았을 때', a:{t:'바로 답하지 않고 시간을 끈다.',m:'avoid'}, b:{t:'내키지 않아도 들어준다.',m:'accom'}},
@@ -349,15 +352,32 @@ const Q = [
   {s:'돈 얘기가 나와 분위기가 싸해졌을 때', a:{t:'그 얘기가 나오면 슬쩍 자리를 뜬다.',m:'avoid'}, b:{t:'앉아서 끝까지 얘기해 푼다.',m:'collab'}},
   {s:'같이 볼 영화가 서로 다를 때', a:{t:'내가 보고 싶은 걸 보자고 설득한다.',m:'comp'}, b:{t:'상대가 보고 싶은 걸 본다.',m:'accom'}},
   {s:'선물을 같이 사는데 취향이 다를 때', a:{t:'무난한 걸로 적당히 고른다.',m:'compr'}, b:{t:'받는 사람이 뭘 좋아할지 같이 따져본다.',m:'collab'}},
-  {s:'주문한 것과 다른 음식이 나왔을 때', a:{t:'그냥 먹는다.',m:'avoid'}, b:{t:'바로 불러서 바꿔 달라고 한다.',m:'comp'}},
+  {s:'주문한 것과 다른 음식이 나왔을 때', a:{t:'바꿔 달라고 하기 번거로워 그냥 먹는다.',m:'avoid'}, b:{t:'바로 불러서 바꿔 달라고 한다.',m:'comp'}},
   {s:'친구가 내 취미를 영 이해 못 할 때', a:{t:'굳이 설명하지 않고 맞춰준다.',m:'accom'}, b:{t:'왜 좋아하는지 얘기하고 서로 알아간다.',m:'collab'}},
   {s:'보고 싶은 TV 프로가 서로 다를 때', a:{t:'번갈아 보자고 한다.',m:'compr'}, b:{t:'상대가 보고 싶은 걸 틀어준다.',m:'accom'}},
   {s:'같이 김장하는데 방법이 서로 다를 때', a:{t:'왜 그렇게 하는지 들어보고 두 방법을 섞는다.',m:'collab'}, b:{t:'해본 사람이 나니까 내 방식대로 하자고 한다.',m:'comp'}},
-  {s:'중고로 파는 물건을 깎아달라고 할 때', a:{t:'답을 미루고 그냥 둔다.',m:'avoid'}, b:{t:'절반만 깎아준다.',m:'compr'}},
-  {s:'누가 내 물건을 말없이 가져다 썼을 때', a:{t:'괜찮다고 말해주고 넘어간다.',m:'accom'}, b:{t:'아무 말 않고 모른 척한다.',m:'avoid'}},
+  {s:'중고로 파는 물건을 깎아달라고 할 때', a:{t:'답장을 미룬다.',m:'avoid'}, b:{t:'절반만 깎아준다.',m:'compr'}},
+  {s:'누가 내 물건을 말없이 가져다 썼을 때', a:{t:'괜찮다고 말해주고 넘어간다.',m:'accom'}, b:{t:'굳이 말하지 않고 넘어간다.',m:'avoid'}},
 ];
 /* 한 유형이 받을 수 있는 최대 점수 = 그 유형이 등장한 문항 수 */
 const MAX_SC = Q.length * 2 / 5;
+
+/* 동점 해소용 추가 문항 — 10개 유형쌍마다 하나.
+   20문항 뒤 최고점이 겹치면, 겹친 유형끼리 맞대결로 하나를 가린다. */
+const TIE_Q = {
+  'accom|avoid':{s:'상대가 약속을 또 미룰 때', a:{t:'바로 답하지 않고 상황을 본다.',m:'avoid'}, b:{t:'괜찮다고 하고 맞춰준다.',m:'accom'}},
+  'accom|collab':{s:'여행 숙소를 고를 때', a:{t:'둘 다 만족할 곳을 같이 찾는다.',m:'collab'}, b:{t:'상대가 고른 곳으로 간다.',m:'accom'}},
+  'accom|comp':{s:'선물 받을 색을 고를 때', a:{t:'내가 원하는 색을 말한다.',m:'comp'}, b:{t:'상대가 고르게 둔다.',m:'accom'}},
+  'accom|compr':{s:'남은 음식을 나눌 때', a:{t:'반씩 나눈다.',m:'compr'}, b:{t:'상대가 더 가져가게 한다.',m:'accom'}},
+  'avoid|collab':{s:'단톡방이 갑자기 조용해졌을 때', a:{t:'무슨 일인지 물어본다.',m:'collab'}, b:{t:'자연스러워질 때까지 둔다.',m:'avoid'}},
+  'avoid|comp':{s:'줄을 서 있는데 누가 새치기할 때', a:{t:'바로 한마디 한다.',m:'comp'}, b:{t:'따지기 싫어 그냥 둔다.',m:'avoid'}},
+  'avoid|compr':{s:'식사 자리에서 말이 길어질 때', a:{t:'서로 반씩 양보하고 마무리하자고 한다.',m:'compr'}, b:{t:'끼어들지 않고 듣기만 한다.',m:'avoid'}},
+  'collab|comp':{s:'모임 이름을 정해야 할 때', a:{t:'내가 생각한 이름을 밀어본다.',m:'comp'}, b:{t:'다 같이 후보를 모아 정한다.',m:'collab'}},
+  'collab|compr':{s:'모임 회칙을 손볼 때', a:{t:'왜 그런 규칙이 생겼는지 따져보고 고친다.',m:'collab'}, b:{t:'서로 하나씩 양보해 빨리 고친다.',m:'compr'}},
+  'comp|compr':{s:'물건값을 깎을 때', a:{t:'내가 부른 값을 고수한다.',m:'comp'}, b:{t:'중간값에서 합의한다.',m:'compr'}}
+};
+function tieItem(x,y){ const k=[x,y].sort().join('|'); return TIE_Q[k]; }
+
 
 const ADMIN_PASS = 'withark'; // ← 진행자 비밀번호 (원하시면 이 값을 수정하세요)
 
@@ -377,6 +397,7 @@ const state = {
   pwError:'',
   sessions:[],            // 회차(세션) 표시 — 이 브라우저(localStorage)에만 저장
   sessionPersistWarn:false,
+  tie:null,               // 동점 해소 진행 상태
 };
 
 /* =========================================================
@@ -834,10 +855,26 @@ function computeScores(answers){
   });
   return s;
 }
-function dominantModes(scores){
+function topModes(scores){
   const max=Math.max(...MODE_ORDER.map(k=>scores[k]));
   return MODE_ORDER.filter(k=>scores[k]===max);
 }
+/* 대표 유형은 언제나 하나다.
+   새 응답은 타이브레이크 문항에서 이미 동점이 풀리므로 여기 보정이 걸리지 않는다.
+   아래 보정은 과거 기록(30문항 시절 등)을 불러왔을 때만 쓰이는 안전장치이며,
+   참여자 화면과 진행자 화면이 같은 함수를 쓰므로 결과가 엇갈리지 않는다. */
+function primaryMode(scores){
+  const top=topModes(scores);
+  if(top.length===1) return top[0];
+  const c=centroid(scores);            // 전체 응답이 만든 좌표에 가장 가까운 유형
+  let best=top[0], bd=Infinity;
+  top.forEach(k=>{
+    const d=Math.hypot(MODES[k].assert-c.assert, MODES[k].coop-c.coop);
+    if(d<bd-1e-9){ bd=d; best=k; }
+  });
+  return best;
+}
+function dominantModes(scores){ return [primaryMode(scores)]; }
 function centroid(scores){ // -> {assert, coop} 0..1
   let total=0, a=0, c=0;
   MODE_ORDER.forEach(k=>{ const v=scores[k]; total+=v; a+=v*MODES[k].assert; c+=v*MODES[k].coop; });
@@ -850,9 +887,9 @@ function flexibilityLabel(scores){
   const mean=vals.reduce((x,y)=>x+y,0)/5;
   const variance=vals.reduce((x,y)=>x+(y-mean)**2,0)/5;
   const sd=Math.sqrt(variance);
-  if(sd<=1.6) return {t:'균형형', d:'다섯 가지 방식을 고르게 사용해요. 상황에 따라 유연하게 갈등을 다룰 수 있는 강점이 있습니다.'};
-  if(sd<=2.8) return {t:'복합형', d:'주된 방식이 있지만 다른 방식도 함께 쓰는 편이에요. 상황별로 의식해서 활용하면 더 유연해집니다.'};
-  return {t:'집중형', d:'특정 방식에 크게 의존하는 편이에요. 잘 안 쓰는 접근을 의도적으로 연습하면 갈등 대응의 폭이 넓어집니다.'};
+  if(sd<=1.6) return {t:'고르게 쓰는 편', d:'다섯 가지 방식을 고르게 사용해요. 상황에 따라 유연하게 갈등을 다룰 수 있는 강점이 있습니다.'};
+  if(sd<=2.8) return {t:'주 방식 + 보조 방식', d:'주된 방식이 있지만 다른 방식도 함께 쓰는 편이에요. 상황별로 의식해서 활용하면 더 유연해집니다.'};
+  return {t:'한 방식에 집중', d:'특정 방식에 크게 의존하는 편이에요. 잘 안 쓰는 접근을 의도적으로 연습하면 갈등 대응의 폭이 넓어집니다.'};
 }
 
 /* =========================================================
@@ -926,7 +963,7 @@ function gridSVG(points, showCornerDots){
 const app=()=>document.getElementById('app');
 
 function render(){
-  const fn={home:vHome,guide:vGuide,info:vInfo,quiz:vQuiz,result:vResult,
+  const fn={home:vHome,guide:vGuide,info:vInfo,quiz:vQuiz,tie:vTie,result:vResult,
             adminLogin:vAdminLogin,adminDash:vAdminDash}[state.screen];
   app().innerHTML=fn();
   window.scrollTo({top:0,behavior:'instant'});
@@ -1037,6 +1074,30 @@ function vQuiz(){
   ${footer()}`;
 }
 
+/* ---- 동점 해소 문항 ---- */
+function vTie(){
+  const t=state.tie, ch=t.rest[0], q=tieItem(t.champ, ch);
+  const opt=(k,label)=>`<button class="opt" data-action="tiepick" data-choice="${k}">
+      <span class="pick">${label}</span>${esc(q[k].t)}</button>`;
+  return `${brandbar()}
+  <div class="card">
+    <div class="progress-head">
+      <div class="qn">추가 질문 <em>${t.done+1}</em> / ${t.total}</div>
+      <div class="pct">거의 다 왔어요</div>
+    </div>
+    <div class="bar"><i style="width:${Math.round((t.done/t.total)*100)||6}%"></i></div>
+    <div class="tied-note">점수가 <b>${MODES[t.champ].name}</b>과 <b>${MODES[ch].name}</b>에서 똑같이 나왔어요.
+      조를 나누려면 하나로 정해야 해서, 이 둘만 놓고 한 번 더 여쭤봅니다.</div>
+    <div class="qsit">${esc(q.s)}</div>
+    <div class="qstem">이때 나에게 더 가까운 쪽은?</div>
+    <div class="qopts">
+      ${opt('a','A')}
+      ${opt('b','B')}
+    </div>
+  </div>
+  ${footer()}`;
+}
+
 /* ---- RESULT ---- */
 function vResult(){
   const r=state.lastResult;
@@ -1054,7 +1115,11 @@ function vResult(){
     : primary.hex;
   const badge=`<div class="res-badge" style="background:${badgeBg}">
       <div class="en">${isTie?'MIXED':primary.en}</div><div class="ko">${isTie?'복합형':primary.name}</div></div>`;
-  const heroTag=isTie ? `${doms.length}개 유형 동점 · 상황 따라 오가며 써요` : primary.tagline;
+  const heroTag=primary.tagline;
+  // 2위와의 격차 — 결과가 얼마나 뚜렷한지
+  const ranked=MODE_ORDER.slice().sort((a,b)=>sc[b]-sc[a]);
+  const gap=sc[ranked[0]]-sc[ranked[1]];
+  const gapNote=`<div class="gapnote">${primary.name} <b>${sc[ranked[0]]}점</b> · 2위 ${MODES[ranked[1]].name}보다 <b>${gap}점</b> 높아요${gap>=3?' — 아주 뚜렷한 편이에요.':(gap===1?' — 2위 방식도 비슷하게 자주 씁니다.':'')}</div>`;
 
   const tied = isTie
     ? `<div class="tied-note">가장 높은 점수 <b>${sc[doms[0]]}점</b>이 <b>${domNames}</b> ${doms.length}개 유형에서 똑같이 나왔어요. 한 방식에 치우치기보다 상황에 따라 오가며 쓴다는 뜻이에요. 아래 ${doms.length}개 유형의 설명을 읽어 보고, <b>최근 갈등에서 실제로 더 자주 꺼냈던 쪽</b>을 나의 대표 유형으로 삼아도 좋습니다.</div>` : '';
@@ -1088,7 +1153,7 @@ function vResult(){
   // score bars
   const max=Math.max(...MODE_ORDER.map(k=>sc[k]),1);
   const bars=MODE_ORDER.map(k=>{
-    const md=MODES[k], v=sc[k], w=Math.round((v/MAX_SC)*100);
+    const md=MODES[k], v=sc[k], w=Math.min(100,Math.round((v/MAX_SC)*100));
     const isDom=doms.includes(k);
     return `<div class="scorerow">
       <div class="nm" style="${isDom?'color:'+md.hex:''}">${md.name}</div>
@@ -1121,7 +1186,7 @@ function vResult(){
         <div class="tag">${heroTag}</div>
       </div>
     </div>
-    ${tied}
+    ${gapNote}${tied}
     ${detail}
   </div>
 
@@ -1342,7 +1407,7 @@ function vAdminDash(){
 
   // team avg bars
   const avgRows=MODE_ORDER.map(k=>{
-    const md=MODES[k], v=avg[k], w=Math.round((v/MAX_SC)*100);
+    const md=MODES[k], v=avg[k], w=Math.min(100,Math.round((v/MAX_SC)*100));
     return `<div class="scorerow">
       <div class="nm" style="color:${md.hex}">${md.name}</div>
       <div class="track"><i style="width:${w}%;background:${md.hex}"></i></div>
@@ -1432,7 +1497,7 @@ function vAdminDash(){
 
   <div class="card">
     <h2 class="sec">대표 유형 분포</h2>
-    <p class="muted small" style="margin:6px 0 14px">각 참여자의 가장 높은 유형 기준 인원수예요. 최고점이 여러 유형에서 같게 나온 참여자는 <b>복합형(동점)</b>으로 따로 셉니다 (합계 = 참여 인원).</p>
+    <p class="muted small" style="margin:6px 0 14px">각 참여자의 대표 유형 기준 인원수예요. 대표 유형은 한 사람당 하나로만 정해집니다 (합계 = 참여 인원).</p>
     <div class="distrib">${distRows}</div>
   </div>
 
@@ -1560,6 +1625,19 @@ document.addEventListener('click',e=>{
       else { finishQuiz(); }
       break;
     }
+    case 'tiepick': {
+      const tb=state.tie; if(!tb||!tb.rest.length) break;
+      const q=tieItem(tb.champ, tb.rest[0]);
+      tb.champ=q[t.dataset.choice].m;              // 선택한 쪽이 이김
+      tb.rest.shift(); tb.done++;
+      if(tb.rest.length){ render(); }
+      else {
+        const sc=Object.assign({}, tb.scores);
+        sc[tb.champ]++;             // 승자 +1 → 최고점이 유일해진다
+        state.tie=null; completeQuiz(sc);
+      }
+      break;
+    }
     case 'restart': resetQuiz(); go('home'); break;
 
     case 'openAdmin':
@@ -1619,12 +1697,20 @@ document.addEventListener('change',e=>{
 });
 
 function resetQuiz(){
-  state.name=''; state.team=''; state.qIndex=0;
+  state.name=''; state.team=''; state.qIndex=0; state.tie=null;
   state.answers=new Array(Q.length).fill(null); state.lastResult=null;
 }
 
 function finishQuiz(){
   const scores=computeScores(state.answers);
+  const top=topModes(scores);
+  if(top.length>1){                       // 동점 → 맞대결로 하나를 가린다
+    state.tie={champ:top[0], rest:top.slice(1), scores, total:top.length-1, done:0};
+    go('tie'); return;
+  }
+  completeQuiz(scores);
+}
+function completeQuiz(scores){
   const result={
     id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
     name:state.name, team:state.team,
