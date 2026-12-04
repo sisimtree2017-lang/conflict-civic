@@ -112,7 +112,7 @@
 
   /* ---------- quiz ---------- */
   .qsit{font-size:19px;color:var(--ink);margin:22px 0 2px;font-weight:800;line-height:1.45}
-  .qstem{font-size:13.5px;color:var(--ink-soft);margin:0 0 4px;font-weight:600}
+  .qstem{font-size:13.5px;color:var(--ink-soft);margin:0 0 4px;font-weight:600;margin-top:18px}
   .qopts{display:grid;gap:13px;margin-top:14px}
   .opt{position:relative;text-align:left;border:1.8px solid var(--line);background:#fff;border-radius:15px;
      padding:18px 18px 18px 56px;cursor:pointer;font-family:inherit;font-size:15.5px;color:var(--ink);line-height:1.5;
@@ -335,29 +335,29 @@ const CONTENT = {
     fit:'내가 틀렸거나 상대에게 더 중요한 사안일 때, 관계·화합이 우선일 때'},
 };
 
-/* 20개 강제선택 문항. 각 선택지는 하나의 유형에 대응.
-   균형: 10개 유형쌍이 각 2회, 모든 유형이 8회(A칸 4 · B칸 4) 등장. */
+/* 20개 강제선택 문항. 상황을 따로 제시하지 않고, 갈등을 다루는 방식이
+   문장 자체에 드러나게 썼다. 균형: 10개 유형쌍 각 2회, 모든 유형 8회(A 4·B 4). */
 const Q = [
-  {s:'여럿이 모여 무엇을 할지 정할 때', a:{t:'내가 원하는 쪽으로 이끈다.',m:'comp'}, b:{t:'다 같이 의논해서 정한다.',m:'collab'}},
-  {s:'상대와 생각이 달라 말이 길어질 때', a:{t:'중간쯤에서 정리하고 끝낸다.',m:'compr'}, b:{t:'오늘은 여기까지 하자고 한다.',m:'avoid'}},
-  {s:'같이 가는 길을 두고 의견이 다를 때', a:{t:'상대가 가자는 쪽으로 간다.',m:'accom'}, b:{t:'내가 아는 쪽으로 이끈다.',m:'comp'}},
-  {s:'맡은 일이 한쪽에만 몰렸을 때', a:{t:'사정을 서로 듣고 다시 나눈다.',m:'collab'}, b:{t:'하나씩 가져가는 선에서 끝낸다.',m:'compr'}},
-  {s:'부담스러운 부탁을 받았을 때', a:{t:'답을 미루고 상황을 본다.',m:'avoid'}, b:{t:'내키지 않아도 들어준다.',m:'accom'}},
-  {s:'회비를 얼마로 할지 갈릴 때', a:{t:'내가 말한 금액을 고수한다.',m:'comp'}, b:{t:'중간 금액으로 합의한다.',m:'compr'}},
-  {s:'한 사람이 약속을 자꾸 어길 때', a:{t:'사정을 묻고 방법을 찾는다.',m:'collab'}, b:{t:'말 꺼내기 뭐해서 지켜본다.',m:'avoid'}},
-  {s:'먹을 메뉴가 갈릴 때', a:{t:'상대가 먹고 싶은 걸로 한다.',m:'accom'}, b:{t:'둘 다 시켜서 나눠 먹는다.',m:'compr'}},
-  {s:'누가 내 앞으로 끼어들었을 때', a:{t:'그 자리에서 바로 말한다.',m:'comp'}, b:{t:'시끄러워질까 봐 넘어간다.',m:'avoid'}},
-  {s:'모일 날짜가 서로 안 맞을 때', a:{t:'되는 날을 모아 함께 잡는다.',m:'collab'}, b:{t:'제일 바쁜 사람에게 맞춘다.',m:'accom'}},
-  {s:'일을 나누는데 서로 많다고 할 때', a:{t:'절반씩 나누고 마무리한다.',m:'compr'}, b:{t:'내가 할 몫을 먼저 정한다.',m:'comp'}},
-  {s:'서먹해진 사람을 마주쳤을 때', a:{t:'못 본 척 그대로 지나간다.',m:'avoid'}, b:{t:'먼저 말을 걸어 풀어본다.',m:'collab'}},
-  {s:'내 생각과 다르게 정해지려 할 때', a:{t:'아니라고 분명히 말한다.',m:'comp'}, b:{t:'이번엔 따르기로 한다.',m:'accom'}},
-  {s:'함께 쓸 물건을 고를 때', a:{t:'서로 한 가지씩 양보해 고른다.',m:'compr'}, b:{t:'각자 필요한 점을 따져 고른다.',m:'collab'}},
-  {s:'누가 내 말을 자꾸 끊을 때', a:{t:'말을 줄이고 듣기만 한다.',m:'avoid'}, b:{t:'끝까지 말하겠다고 한다.',m:'comp'}},
-  {s:'상대가 내 방식을 이해 못 할 때', a:{t:'설명을 접고 상대를 따른다.',m:'accom'}, b:{t:'이유를 설명하고 함께 맞춘다.',m:'collab'}},
-  {s:'하나뿐인 걸 둘 다 원할 때', a:{t:'나눠서 같이 쓰자고 한다.',m:'compr'}, b:{t:'상대가 먼저 쓰게 한다.',m:'accom'}},
-  {s:'같은 일을 두고 방법이 서로 다를 때', a:{t:'왜 그런지 듣고 합쳐 본다.',m:'collab'}, b:{t:'해 본 내 방식대로 하자고 한다.',m:'comp'}},
-  {s:'약속 시간이 서로 안 맞을 때', a:{t:'급하지 않으면 미뤄 둔다.',m:'avoid'}, b:{t:'둘 다 조금씩 옮겨 잡는다.',m:'compr'}},
-  {s:'누가 내 물건을 말없이 썼을 때', a:{t:'괜찮다고 먼저 말해 준다.',m:'accom'}, b:{t:'아무 말 없이 넘어간다.',m:'avoid'}},
+  {a:{t:'내 뜻을 분명히 밀고 가는 편이다.',m:'comp'}, b:{t:'서로 맞는 답을 같이 찾는 편이다.',m:'collab'}},
+  {a:{t:'가운데서 주고받고 매듭짓는다.',m:'compr'}, b:{t:'성가신 일은 뒤로 미루는 편이다.',m:'avoid'}},
+  {a:{t:'상대 뜻대로 가는 편이다.',m:'accom'}, b:{t:'내 뜻대로 끌고 가는 편이다.',m:'comp'}},
+  {a:{t:'속사정까지 들어야 풀린다고 본다.',m:'collab'}, b:{t:'절반쯤 물러서면 됐다고 본다.',m:'compr'}},
+  {a:{t:'말 꺼내기 어려우면 넘기는 편이다.',m:'avoid'}, b:{t:'내키지 않아도 들어주는 편이다.',m:'accom'}},
+  {a:{t:'내가 정한 선은 잘 안 물린다.',m:'comp'}, b:{t:'중간쯤에서 맞추고 끝내는 편이다.',m:'compr'}},
+  {a:{t:'왜 그런지 물어보고 푸는 편이다.',m:'collab'}, b:{t:'시간이 지나면 풀린다고 보는 편이다.',m:'avoid'}},
+  {a:{t:'내 몫을 줄여서라도 양보한다.',m:'accom'}, b:{t:'서로 조금씩 줄이는 쪽을 고른다.',m:'compr'}},
+  {a:{t:'할 말은 그 자리에서 한다.',m:'comp'}, b:{t:'말을 삼키고 자리를 피한다.',m:'avoid'}},
+  {a:{t:'각자 형편을 다 꺼내 놓고 푼다.',m:'collab'}, b:{t:'사정 급한 쪽에 먼저 양보한다.',m:'accom'}},
+  {a:{t:'빨리 가운데로 정하는 편이다.',m:'compr'}, b:{t:'내 몫을 먼저 못 박는 편이다.',m:'comp'}},
+  {a:{t:'껄끄러운 사람은 피하는 편이다.',m:'avoid'}, b:{t:'껄끄러워도 먼저 말을 건다.',m:'collab'}},
+  {a:{t:'아니면 아니라고 바로 말한다.',m:'comp'}, b:{t:'아니어도 일단 따르는 편이다.',m:'accom'}},
+  {a:{t:'적당히 합의되면 더 안 끈다.',m:'compr'}, b:{t:'오래 걸려도 제대로 풀어 본다.',m:'collab'}},
+  {a:{t:'다툴 일은 만들지 않는 편이다.',m:'avoid'}, b:{t:'따질 건 따지고 넘어가는 편이다.',m:'comp'}},
+  {a:{t:'굳이 설명하지 않고 받아들인다.',m:'accom'}, b:{t:'이유를 말하고 맞추는 편이다.',m:'collab'}},
+  {a:{t:'똑같이 나누면 됐다고 본다.',m:'compr'}, b:{t:'내가 덜 가져도 괜찮은 편이다.',m:'accom'}},
+  {a:{t:'두 방식을 합쳐 보려는 편이다.',m:'collab'}, b:{t:'해 본 내 방식을 고집하는 편이다.',m:'comp'}},
+  {a:{t:'급하지 않으면 그대로 두는 편이다.',m:'avoid'}, b:{t:'서로 조금씩 물러나 끝내는 편이다.',m:'compr'}},
+  {a:{t:'싫은 소리 대신 받아 주는 편이다.',m:'accom'}, b:{t:'싫은 소리도 안 하고 넘어간다.',m:'avoid'}},
 ];
 /* 한 유형이 받을 수 있는 최대 점수 = 그 유형이 등장한 문항 수 */
 const MAX_SC = Q.length * 2 / 5;
@@ -365,16 +365,16 @@ const MAX_SC = Q.length * 2 / 5;
 /* 동점 해소용 추가 문항 — 10개 유형쌍마다 하나.
    20문항 뒤 최고점이 겹치면, 겹친 유형끼리 맞대결로 하나를 가린다. */
 const TIE_Q = {
-  'accom|avoid':{s:'상대가 약속을 또 미룰 때', a:{t:'답하지 않고 상황을 본다.',m:'avoid'}, b:{t:'괜찮다고 하고 맞춰준다.',m:'accom'}},
-  'accom|collab':{s:'모일 장소를 고를 때', a:{t:'둘 다 편한 곳을 같이 찾는다.',m:'collab'}, b:{t:'상대가 고른 곳으로 간다.',m:'accom'}},
-  'accom|comp':{s:'순서를 정할 때', a:{t:'내가 먼저 하겠다고 한다.',m:'comp'}, b:{t:'상대가 먼저 하게 둔다.',m:'accom'}},
-  'accom|compr':{s:'비용을 나눌 때', a:{t:'서로 절반씩 부담한다.',m:'compr'}, b:{t:'내가 조금 더 부담한다.',m:'accom'}},
-  'avoid|collab':{s:'상대가 갑자기 말이 없어졌을 때', a:{t:'무슨 일인지 물어본다.',m:'collab'}, b:{t:'괜찮아질 때까지 기다린다.',m:'avoid'}},
-  'avoid|comp':{s:'늦은 사람이 사과도 없을 때', a:{t:'늦었다고 한마디 한다.',m:'comp'}, b:{t:'따로 말하지 않는다.',m:'avoid'}},
-  'avoid|compr':{s:'같이 쓰는 자리가 어질러졌을 때', a:{t:'번갈아 치우자고 한다.',m:'compr'}, b:{t:'내가 쓴 자리만 치운다.',m:'avoid'}},
-  'collab|comp':{s:'모임 이름을 정할 때', a:{t:'내가 생각한 이름을 민다.',m:'comp'}, b:{t:'후보를 모아 다 같이 뽑는다.',m:'collab'}},
-  'collab|compr':{s:'규칙을 고쳐야 할 때', a:{t:'왜 생긴 규칙인지 따져본다.',m:'collab'}, b:{t:'서로 하나씩 접고 고친다.',m:'compr'}},
-  'comp|compr':{s:'값을 흥정할 때', a:{t:'내가 부른 값을 고수한다.',m:'comp'}, b:{t:'중간값에서 합의한다.',m:'compr'}}
+  'accom|avoid':{a:{t:'답을 미루고 상황을 보는 편이다.',m:'avoid'}, b:{t:'마음에 안 들어도 들어준다.',m:'accom'}},
+  'accom|collab':{a:{t:'둘 다 편한 쪽을 같이 찾는다.',m:'collab'}, b:{t:'상대가 고른 쪽으로 간다.',m:'accom'}},
+  'accom|comp':{a:{t:'먼저 하겠다고 나서는 편이다.',m:'comp'}, b:{t:'상대가 먼저 하게 두는 편이다.',m:'accom'}},
+  'accom|compr':{a:{t:'비용은 똑같이 내는 편이다.',m:'compr'}, b:{t:'내가 조금 더 내는 편이다.',m:'accom'}},
+  'avoid|collab':{a:{t:'말이 없어지면 먼저 물어본다.',m:'collab'}, b:{t:'말이 없어지면 그대로 둔다.',m:'avoid'}},
+  'avoid|comp':{a:{t:'잘못된 건 짚고 넘어간다.',m:'comp'}, b:{t:'굳이 짚지 않고 지나간다.',m:'avoid'}},
+  'avoid|compr':{a:{t:'번갈아 하자고 말을 꺼낸다.',m:'compr'}, b:{t:'내 몫만 하고 말을 아낀다.',m:'avoid'}},
+  'collab|comp':{a:{t:'내가 낸 안으로 가자고 한다.',m:'comp'}, b:{t:'여럿 의견을 모아 정하자고 한다.',m:'collab'}},
+  'collab|compr':{a:{t:'원인까지 따져야 직성이 풀린다.',m:'collab'}, b:{t:'서로 하나씩 접으면 된다고 본다.',m:'compr'}},
+  'comp|compr':{a:{t:'부른 값은 잘 안 내리는 편이다.',m:'comp'}, b:{t:'가운데서 합의 보는 편이다.',m:'compr'}}
 };
 function tieItem(x,y){ const k=[x,y].sort().join('|'); return TIE_Q[k]; }
 
@@ -486,8 +486,10 @@ const Store = {
   async clearAll(){
     if(!CONFIGURED){ this.mem={}; return; }
     try{
+      // credentials:'omit' 필수 — 구글 계정에 로그인돼 있으면
+      // 계정 선택 화면으로 리다이렉트되면서 요청이 그대로 사라진다.
       await fetch(SHEET_API,{
-        method:'POST', mode:'no-cors',
+        method:'POST', mode:'no-cors', credentials:'omit', cache:'no-store',
         headers:{'Content-Type':'text/plain;charset=utf-8'},
         body:JSON.stringify({action:'clear',key:API_KEY})
       });
@@ -1058,8 +1060,7 @@ function vQuiz(){
       <div class="pct">${answered}개 응답 완료</div>
     </div>
     <div class="bar"><i style="width:${Math.max(pct,3)}%"></i></div>
-    <div class="qsit">${esc(q.s||"")}</div>
-    <div class="qstem">이때 나에게 더 가까운 쪽은?</div>
+    <div class="qstem">둘 중 나에게 더 가까운 쪽을 골라 주세요.</div>
     <div class="qopts">
       ${opt('a','A')}
       ${opt('b','B')}
@@ -1088,8 +1089,7 @@ function vTie(){
     <div class="bar"><i style="width:${Math.round((t.done/t.total)*100)||6}%"></i></div>
     <div class="tied-note">점수가 <b>${MODES[t.champ].name}</b>과 <b>${MODES[ch].name}</b>에서 똑같이 나왔어요.
       조를 나누려면 하나로 정해야 해서, 이 둘만 놓고 한 번 더 여쭤봅니다.</div>
-    <div class="qsit">${esc(q.s)}</div>
-    <div class="qstem">이때 나에게 더 가까운 쪽은?</div>
+    <div class="qstem">둘 중 나에게 더 가까운 쪽을 골라 주세요.</div>
     <div class="qopts">
       ${opt('a','A')}
       ${opt('b','B')}
@@ -1845,10 +1845,23 @@ async function doLoadAdmin(){
 
 async function onAdminClear(){
   if(!confirm('모든 참여자 결과를 삭제할까요?\n삭제 전에 [CSV 내려받기]로 백업해 두는 것을 권장합니다.\n이 작업은 되돌릴 수 없습니다.')) return;
+  state.adminError=''; state.adminLoading=false;
   await Store.clearAll();
-  // no-cors라 직접 확인이 안 되므로 재조회로 반영 확인
-  try{ await new Promise(r=>setTimeout(r,1200)); state.adminResults=await Store.loadAll(); }
-  catch(_){ state.adminResults=[]; }
+  // no-cors는 응답을 못 읽으므로, 실제로 지워졌는지 재조회로 확인한다.
+  // 실패했는데 빈 화면을 보여주면 지워진 줄 알고 넘어가므로 그러지 않는다.
+  let left=null;
+  for(let i=0;i<3 && left===null;i++){
+    await new Promise(r=>setTimeout(r,1200));
+    try{ left=await Store.loadAll(); }catch(_){ left=null; }
+  }
+  if(left===null){
+    state.adminError='초기화 요청은 보냈지만 결과를 확인하지 못했습니다. [불러오기]로 다시 확인해 주세요.';
+  }else if(left.length){
+    state.adminResults=left;
+    state.adminError='초기화에 실패했습니다 ('+left.length+'건 남음). 잠시 뒤 다시 누르거나, 구글 시트에서 직접 행을 지워 주세요.';
+  }else{
+    state.adminResults=[]; state.groups=null;
+  }
   render();
 }
 
